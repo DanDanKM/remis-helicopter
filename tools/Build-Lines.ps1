@@ -20,7 +20,12 @@ foreach ($col in $C.colours) { Add "find_$($col[0])" "Find $($col[0])!"; Add "w_
 foreach ($ch in [char[]]'ABCDEFGHIJKLMNOPQRSTUVWXYZ') { Add "l_$ch" "$ch." }
 $num = 'zero','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen','twenty'
 for ($n = 0; $n -le 20; $n++) { Add "n_$n" "$($num[$n])!" }
-# 5. add game-specific generated sets here (e.g. one fact_<animal> per animal in a level), always from content.js data
+# 5. game-specific sets, always from content.js data
+foreach ($a in $C.animals) { Add "spot_$($a[0])" "Find the $($a[1])!"; Add "fact_$($a[0])" $a[3] }
+foreach ($s in $C.shapes) { Add "find_s_$s" "Find the $s!" }
+foreach ($ch in [char[]]$C.letters) { Add "find_l_$ch" "Find the letter $ch!" }
+foreach ($col in $C.colours) { Add "hat_$($col[0])" "Rescue the $($col[0]) hat!"; Add "drop_c_$($col[0])" "Drop it on the $($col[0]) house!" }
+for ($n = 1; $n -le 10; $n++) { Add "drop_n_$n" "Drop it on house number $($num[$n])!" }
 
 $json = $L | ConvertTo-Json -Compress
 $out = Join-Path $root 'lines.js'

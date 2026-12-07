@@ -37,6 +37,7 @@ async function playLevel(idx, label) {
 G.fuzzStart = async (opt = {}) => {
   const who = opt.who || [...G.KIDS, 'Guest:4', 'Guest:6', 'Guest:8', ...(G.KIDS.length > 1 ? ['Team'] : [])];
   const levels = opt.levels || C.levels.map((_, i) => i);
+  const tick0 = G.tick, limit0 = G.settings.limit; G.tick = () => {}; // fast-forwarded play must not count towards the real play-time limit
   G.settings.quiet = true; G.settings.limit = 0; // captions only, no time limit
   window.__fuzz = { running: true, done: 0, runs: who.length * levels.length, errors, noText: [], noClip: [], stuck: [] };
   for (const w of who) for (const i of levels) { profile(w); try { await playLevel(i, w + ' L' + i); } catch (e) { errors.push(w + ' L' + i + ': ' + e.message); } window.__fuzz.done++; }
@@ -44,7 +45,7 @@ G.fuzzStart = async (opt = {}) => {
   const hasClips = Object.keys(idx).length > 0;
   for (const k of asked) { if (!G.lineText(k)) window.__fuzz.noText.push(k); else if (hasClips && !(k in idx) && !(window.LOCAL_LINES && k in LOCAL_LINES)) window.__fuzz.noClip.push(k); }
   window.__fuzz.asked = asked.size; window.__fuzz.running = false;
-  G.settings.quiet = false;
+  G.settings.quiet = false; G.tick = tick0; G.settings.limit = limit0;
   return window.__fuzz;
 };
 

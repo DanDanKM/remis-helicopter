@@ -6,25 +6,42 @@
 <p>Open via Serve-Local (http://localhost:PORT/tools/icon.html), then run <code>await saveAll()</code> in the console or the browser tool.</p>
 <script src="../content.js"></script>
 <script>
-// Draws the app icon at any size. Replace drawIcon with the game's own hero drawn in canvas (Croc Crossing: a smiling croc
-// rising from the sea with A B C blocks). Keep the main subject inside the middle 80%: Android crops maskable icons to a circle.
-function drawIcon(cv) {
-  const g = cv.getContext('2d'), S = cv.width, k = S / 1024, CFG = (window.CONTENT || {}).game || {};
-  g.save(); g.scale(k, k);
-  const gr = g.createLinearGradient(0, 0, 0, 1024); gr.addColorStop(0, '#ffb347'); gr.addColorStop(.5, '#ff7a1a'); gr.addColorStop(.51, '#1f9bb8'); gr.addColorStop(1, '#0f5f86');
+// The icon is the game's own helicopter (world.js drawHeli) with Remi flying it over the Top End sea, drawn once at 1024 px
+// and scaled down for the other sizes. world.js only needs a few drawing helpers, so a tiny stand-in G is enough here.
+// Keep the main subject inside the middle 80%: Android crops maskable icons to a circle.
+const cv = document.getElementById('c'), g = cv.getContext('2d');
+const G = window.G = { W: 1024, H: 1024, T: 64, g, C: window.CONTENT, player: 'Remi', COLORS: {} };
+CONTENT.kids.forEach(k => G.COLORS[k.name] = k.colour);
+G.circle = (x, y, r, col) => { g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fillStyle = col; g.fill(); };
+G.rr = (x, y, w, h, r, fill, stroke, lw = 3) => { g.beginPath(); g.roundRect(x, y, w, h, r); if (fill) { g.fillStyle = fill; g.fill(); } if (stroke) { g.strokeStyle = stroke; g.lineWidth = lw; g.stroke(); } };
+G.txt = (s, x, y, size, col) => { g.font = '800 ' + size + 'px system-ui'; g.fillStyle = col; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(s, x, y); };
+G.drawKid = (x, y, s, who) => {
+  who = who || G.player; g.save(); g.translate(x, y); g.scale(s, s);
+  G.rr(-16, -2, 32, 26, 10, G.COLORS[who] || '#ff7a1a'); G.circle(0, -14, 16, '#ffd9b3');
+  g.beginPath(); g.arc(0, -18, 16, Math.PI, 0); g.fillStyle = '#7a4a22'; g.fill();
+  G.circle(-6, -12, 3, '#222'); G.circle(6, -12, 3, '#222');
+  g.beginPath(); g.arc(0, -7, 6, .2, Math.PI - .2); g.strokeStyle = '#a33'; g.lineWidth = 2; g.stroke();
+  G.drawKidExtra && G.drawKidExtra(who); g.restore();
+};
+</script>
+<script src="../world.js"></script>
+<script>
+function drawIcon() {
+  const gr = g.createLinearGradient(0, 0, 0, 1024); gr.addColorStop(0, '#5dbdf0'); gr.addColorStop(.68, '#cdf2ff'); gr.addColorStop(.69, '#1f7fbf'); gr.addColorStop(1, '#165f93');
   g.fillStyle = gr; g.fillRect(0, 0, 1024, 1024);
-  g.fillStyle = '#ffe27a'; g.beginPath(); g.arc(790, 230, 110, 0, Math.PI * 2); g.fill();
-  g.font = '560px "Segoe UI Emoji", "Apple Color Emoji", sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
-  g.fillText(CFG.iconEmoji || '⭐', 512, 560);
-  g.restore();
+  G.circle(800, 220, 90, '#ffe14d');
+  g.fillStyle = '#ffffffdd'; for (const [x, y, r] of [[170, 260, 60], [230, 230, 75], [300, 265, 55]]) { g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fill(); }
+  g.strokeStyle = '#ffffff66'; g.lineWidth = 10; for (let i = 0; i < 4; i++) { g.beginPath(); g.arc(150 + i * 230, 840, 40, Math.PI * 1.1, Math.PI * 1.9); g.stroke(); }
+  G.drawHeli(600, 540, 3.1, { t: .05, tilt: -.08 });
 }
 async function save(size, name) {
-  const cv = document.createElement('canvas'); cv.width = cv.height = size; drawIcon(cv);
-  const blob = await new Promise(r => cv.toBlob(r, 'image/png'));
+  const out = document.createElement('canvas'); out.width = out.height = size;
+  const o = out.getContext('2d'); o.imageSmoothingQuality = 'high'; o.drawImage(cv, 0, 0, size, size);
+  const blob = await new Promise(r => out.toBlob(r, 'image/png'));
   const res = await fetch('/save/' + name, { method: 'POST', body: blob });
   return name + ' ' + res.status;
 }
-drawIcon(document.getElementById('c'));
+drawIcon();
 window.saveAll = async () => [await save(180, 'apple-touch-icon.png'), await save(192, 'icon-192.png'), await save(512, 'icon-512.png'), await save(1024, 'icon-1024.png')];
 </script>
 </body>
