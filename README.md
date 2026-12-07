@@ -2,6 +2,12 @@
 
 Fly around the Top End with Remi! Play it at https://dandankm.github.io/remis-helicopter/ (built with the kids-game-builder skill, on the Croc Crossing engine).
 
+## What's in it
+- **7 stops** on a cartoon Top End map: Home, Darwin Harbour, Mindil Beach, Litchfield, Kakadu, Tiwi Islands, and the night flight home.
+- **7 mini games**, each with an easy level for the littlest (and friends aged 4): lift off (count the rings), winch rescue (hats, shapes, letters), parcel drop (house numbers), balloon pop (letters), spot from the sky (Top End animals and a fact each), wash the chopper (counting) and a gentle landing.
+- **Friends** who host the stops in their own voices: Charlie the buffalo, Joshie the turtle, Samuel the frog and Tutu the baby doll. Matilda narrates.
+- A profile each for Felix and Remi, play together, a Friend profile, stars, a grown-ups' lock with a play-time limit and progress, and quiet mode (captions).
+
 ## Put it on an iPad (works offline)
 1. Open the link in **Safari** on wifi.
 2. Share ⬆️ → **Add to Home Screen** → Add.
@@ -18,6 +24,7 @@ On a PC: open the link in Chrome or Edge (the install icon in the address bar ma
 |---|---|
 | `content.js` | all game data and every spoken line (strict JSON) |
 | `engine.js` | shared engine: audio, voices, music, input, profiles, settings, share, offline, levels |
+| `world.js` | this game's drawings: the helicopter, scenery per stop, the friends |
 | `modes/*.js` | one mini game per file (`G.modes.<id>`) |
 | `tools/Build-Lines.ps1` | content.js → lines.js |
 | `tools/Generate-Voices.ps1` | lines.js → voice/*.mp3 + voice/index.json (ElevenLabs; voices in tools/voices.json) |

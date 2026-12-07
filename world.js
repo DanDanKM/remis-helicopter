@@ -114,15 +114,24 @@ G.drawPad = (x, y, w = 170) => { g.globalAlpha = .9; g.beginPath(); g.ellipse(x,
 G.friend = id => (C.friends || []).find(f => f.id === id);
 G.host = () => G.friend(G.curLevel().host) || (C.friends || [])[0];
 G.hostKey = what => { const h = G.host(); return h ? h.id + '_' + what : null; };
-function doll(x, y, s) { // Tutu: a baby doll in a pink bonnet and dress
-  g.save(); g.translate(x, y); g.scale(s, s);
-  g.fillStyle = '#ff8fc8'; g.beginPath(); g.moveTo(-22, 40); g.lineTo(-14, 2); g.lineTo(14, 2); g.lineTo(22, 40); g.closePath(); g.fill();
-  rr(-24, 36, 48, 8, 4, '#ff6fae');
-  circle(-20, 12, 6, '#ffd9b3'); circle(20, 12, 6, '#ffd9b3');
-  circle(0, -16, 20, '#ff8fc8'); circle(0, -12, 16, '#ffe2cc');
-  circle(-6, -14, 3, '#222'); circle(6, -14, 3, '#222'); circle(-10, -7, 3.5, '#ffb3c8'); circle(10, -7, 3.5, '#ffb3c8');
-  g.beginPath(); g.arc(0, -6, 4, .2, Math.PI - .2); g.strokeStyle = '#c0392b'; g.lineWidth = 2; g.stroke();
-  circle(0, -36, 6, '#ff6fae');
+function doll(x, y, s) { // Tutu (Remi's real doll): soft mint onesie + hood, rainbow on the chest, sleepy eyes, a tuft of hair, tissue nappy
+  const MINT = '#a8cdb4', MINT2 = '#93bba0', CREAM = '#f3e3c8';
+  g.save(); g.translate(x, y); g.scale(s, s); g.lineCap = 'round';
+  const limb = (x1, y1, x2, y2, w, col) => { g.strokeStyle = col; g.lineWidth = w; g.beginPath(); g.moveTo(x1, y1); g.lineTo(x2, y2); g.stroke(); };
+  limb(-8, 26, -11, 44, 13, MINT); limb(8, 26, 11, 44, 13, MINT);          // footed legs
+  limb(-11, 41, -11, 45, 13, MINT2); limb(11, 41, 11, 45, 13, MINT2);
+  limb(-13, 6, -28, 22, 10, MINT); limb(13, 6, 28, 22, 10, MINT);           // arms out, cream hands
+  circle(-29, 24, 5.5, CREAM); circle(29, 24, 5.5, CREAM);
+  rr(-16, 0, 32, 30, 11, MINT);                                              // onesie
+  g.fillStyle = '#e0a640'; for (const [dx, dy] of [[-9, 18], [8, 8], [5, 22], [-4, 4], [11, 16]]) { g.beginPath(); g.moveTo(dx, dy); g.lineTo(dx + 3, dy + 1); g.lineTo(dx + 1, dy + 3); g.fill(); }
+  for (const [r, c] of [[5.5, '#e74c3c'], [4.3, '#ff9f1a'], [3.1, '#f1c40f'], [1.9, '#3fa34d']]) { g.beginPath(); g.arc(-7, 10, r, Math.PI, 0); g.strokeStyle = c; g.lineWidth = 1.3; g.stroke(); } // the rainbow
+  rr(-17, 19, 34, 15, 7, '#ffffff'); g.strokeStyle = '#d8d8d8'; g.lineWidth = 1; g.beginPath(); g.moveTo(-12, 24); g.lineTo(12, 27); g.stroke(); // tissue nappy
+  circle(0, -17, 21, MINT); circle(0, -15, 17, CREAM);                       // hood + face
+  g.strokeStyle = '#7a5a3a'; g.lineWidth = 1.8;
+  g.beginPath(); g.arc(-7, -19, 4, .3, Math.PI - .3); g.stroke(); g.beginPath(); g.arc(7, -19, 4, .3, Math.PI - .3); g.stroke(); // sleepy eyes
+  circle(0, -12, 3, '#e8d2b0'); g.strokeStyle = '#cbb08a'; g.lineWidth = 1; g.beginPath(); g.arc(0, -12, 3, 0, Math.PI * 2); g.stroke();
+  g.strokeStyle = '#e27a9a'; g.lineWidth = 1.8; g.beginPath(); g.moveTo(-2.5, -6); g.lineTo(2.5, -6); g.stroke();
+  g.strokeStyle = '#d9b36a'; g.lineWidth = 1.4; for (const a of [-.9, -.4, .1]) { g.beginPath(); g.moveTo(-2, -30); g.quadraticCurveTo(-2 + Math.sin(a) * 5, -34, -2 + Math.sin(a) * 9, -33); g.stroke(); } // tuft of hair
   g.restore();
 }
 G.drawFriend = (id, x, y, size, t = 0) => {
