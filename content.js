@@ -31,7 +31,18 @@ window.CONTENT = {
     "break": "Time for a break! Have a drink and a stretch.",
     "yes": "Yes!",
     "oops": "Oops! Try again.",
-    "b_help": "Whirly will help!",
+    "buf_hi": "G'day! I'm Charlie the buffalo. Welcome to my place!",
+    "buf_help": "Don't worry, mate. Charlie is here to help you!",
+    "buf_yay": "Ripper flying! See you next time!",
+    "tur_hi": "Hi! I'm Joshie the turtle. Let's fly over the sea!",
+    "tur_help": "Slow and steady! Joshie will help you.",
+    "tur_yay": "Woohoo! Great flying, buddy!",
+    "frog_hi": "Ribbit! I'm Samuel the frog. Hop in, let's go!",
+    "frog_help": "Ribbit! Samuel will help!",
+    "frog_yay": "Ribbit ribbit, hooray!",
+    "doll_hi": "Hello! I'm Amelia, the baby doll. Can I come for a fly?",
+    "doll_help": "Amelia will help you!",
+    "doll_yay": "Yay! We did it!",
     "lift_intro": "Lift off! Fly through the rings and count them.",
     "lift_intro_easy": "Lift off! Fly up to the balloons.",
     "lift_intro_night": "Up into the night sky! Fly through the stars and count them.",
@@ -47,6 +58,12 @@ window.CONTENT = {
     "land_soft": "Perfect landing!"
   },
   "colours": [["red", "#e74c3c"], ["blue", "#2f7fd8"], ["yellow", "#f1c40f"], ["green", "#3fa34d"], ["purple", "#8e44ad"], ["orange", "#ff7a1a"]],
+  "friends": [
+    { "id": "buf", "name": "Charlie", "what": "buffalo", "emoji": "🐃", "voice": "Charlie (Aussie bloke)" },
+    { "id": "tur", "name": "Joshie", "what": "turtle", "emoji": "🐢", "voice": "Josh (young Aussie)" },
+    { "id": "frog", "name": "Samuel", "what": "frog", "emoji": "🐸", "voice": "Samuel (calm Aussie)" },
+    { "id": "doll", "name": "Amelia", "what": "baby doll", "emoji": "", "voice": "Amelia (bright Aussie)" }
+  ],
   "shapes": ["circle", "square", "triangle", "star", "heart"],
   "letters": "ABCDEFGHIJKLMNOPRSTUW",
   "animals": [
@@ -67,12 +84,12 @@ window.CONTENT = {
     ["bat", "flying fox", "🦇", "Flying foxes are bats. They sleep upside down in the day."]
   ],
   "levels": [
-    { "id": "home", "name": "Home", "emoji": "🏡", "x": 560, "y": 700, "intro": "Here's your helicopter! Let's start at home.", "animals": ["frog", "butterfly", "parrot", "chook"], "steps": ["lift", "wash", "land"] },
-    { "id": "harbour", "name": "Darwin Harbour", "emoji": "⛴️", "x": 330, "y": 640, "intro": "Fly over Darwin Harbour, where the big boats are!", "animals": ["dolphin", "turtle", "crab", "fish"], "steps": ["lift", "spot", { "mode": "winch", "kind": "hat" }, "land"] },
-    { "id": "mindil", "name": "Mindil Beach", "emoji": "🏖️", "x": 150, "y": 520, "intro": "Mindil Beach! Look at the sunset.", "animals": ["crab", "octopus", "turtle", "parrot"], "steps": ["pop", "spot", "drop", "land"] },
-    { "id": "litchfield", "name": "Litchfield", "emoji": "🏞️", "x": 280, "y": 390, "intro": "Litchfield! Big waterfalls and giant termite mounds.", "animals": ["wallaby", "lizard", "butterfly", "parrot"], "steps": ["lift", { "mode": "winch", "kind": "shape" }, "spot", "land"] },
-    { "id": "kakadu", "name": "Kakadu", "emoji": "🐊", "x": 560, "y": 330, "intro": "Kakadu! Watch out for the crocodiles.", "animals": ["croc", "goose", "fish", "frog"], "steps": ["spot", "drop", "pop", "land"] },
-    { "id": "tiwi", "name": "Tiwi Islands", "emoji": "🏝️", "x": 270, "y": 170, "intro": "Over the sea to the Tiwi Islands!", "animals": ["turtle", "dolphin", "octopus", "fish"], "steps": ["lift", { "mode": "winch", "kind": "letter" }, "spot", "wash"] },
-    { "id": "night", "name": "Night flight home", "emoji": "🌙", "x": 590, "y": 520, "intro": "It's night time. Let's fly home under the stars.", "animals": ["owl", "bat", "frog", "croc"], "steps": ["lift", "pop", "drop", "land"] }
+    { "id": "home", "host": "doll", "name": "Home", "emoji": "🏡", "x": 560, "y": 700, "intro": "Here's your helicopter! Let's start at home.", "animals": ["frog", "butterfly", "parrot", "chook"], "steps": ["lift", "wash", "land"] },
+    { "id": "harbour", "host": "tur", "name": "Darwin Harbour", "emoji": "⛴️", "x": 330, "y": 640, "intro": "Fly over Darwin Harbour, where the big boats are!", "animals": ["dolphin", "turtle", "crab", "fish"], "steps": ["lift", "spot", { "mode": "winch", "kind": "hat" }, "land"] },
+    { "id": "mindil", "host": "frog", "name": "Mindil Beach", "emoji": "🏖️", "x": 150, "y": 520, "intro": "Mindil Beach! Look at the sunset.", "animals": ["crab", "octopus", "turtle", "parrot"], "steps": ["pop", "spot", "drop", "land"] },
+    { "id": "litchfield", "host": "buf", "name": "Litchfield", "emoji": "🏞️", "x": 280, "y": 390, "intro": "Litchfield! Big waterfalls and giant termite mounds.", "animals": ["wallaby", "lizard", "butterfly", "parrot"], "steps": ["lift", { "mode": "winch", "kind": "shape" }, "spot", "land"] },
+    { "id": "kakadu", "host": "buf", "name": "Kakadu", "emoji": "🐊", "x": 560, "y": 330, "intro": "Kakadu! Watch out for the crocodiles.", "animals": ["croc", "goose", "fish", "frog"], "steps": ["spot", "drop", "pop", "land"] },
+    { "id": "tiwi", "host": "tur", "name": "Tiwi Islands", "emoji": "🏝️", "x": 270, "y": 170, "intro": "Over the sea to the Tiwi Islands!", "animals": ["turtle", "dolphin", "octopus", "fish"], "steps": ["lift", { "mode": "winch", "kind": "letter" }, "spot", "wash"] },
+    { "id": "night", "host": "doll", "name": "Night flight home", "emoji": "🌙", "x": 590, "y": 520, "intro": "It's night time. Let's fly home under the stars.", "animals": ["owl", "bat", "frog", "croc"], "steps": ["lift", "pop", "drop", "land"] }
   ]
 };

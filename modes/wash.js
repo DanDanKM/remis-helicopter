@@ -19,14 +19,14 @@ G.modes.wash = {
     for (const b of S.bub) { b.y -= b.v * dt; b.x += Math.sin(S.t * 3 + b.p) * .5; b.life -= dt; }
     S.bub = S.bub.filter(b => b.life > 0);
     if (S.end) { S.end -= dt; if (S.end <= 0 && !S.gone) { S.gone = true; G.stepDone(0); } return; }
-    if (S.idle > (S.easy ? 5 : 8)) { const m = S.mud.find(m => !m.clean); if (m) { if (!S.helped) { S.helped = true; G.say('b_help'); } clean(m); } }
+    if (S.idle > (S.easy ? 5 : 8)) { const m = S.mud.find(m => !m.clean); if (m) { if (!S.helped) { S.helped = true; G.say(G.hostKey('help')); } clean(m); } }
   },
   draw() {
     G.drawScene(S.lv.id === 'tiwi' ? 'mindil' : S.lv.id, S.t);
     G.drawHeli(CX, CY, SC, { t: 0, mud: S.mud });
     for (const b of S.bub) { g.globalAlpha = Math.min(1, b.life); circle(b.x, b.y, b.r, '#ffffffcc'); circle(b.x - b.r * .3, b.y - b.r * .3, b.r * .25, '#fff'); g.globalAlpha = 1; }
     if (S.end) { g.globalAlpha = .6 + .4 * Math.sin(S.t * 10); txt('✨', CX - 80, CY - 90, 50, '#000'); txt('✨', CX + 120, CY - 20, 40, '#000'); g.globalAlpha = 1; }
-    G.hudBar('🧽 ' + S.got, S.got + ' / ' + S.need);
+    G.drawHost(S.t); G.hudBar('🧽 ' + S.got, S.got + ' / ' + S.need);
   },
   tap(p) {
     if (S.end) return;

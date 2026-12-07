@@ -50,4 +50,4 @@ try {
 $ok | ForEach-Object { Write-Host "  ok    $_" -ForegroundColor Green }
 $warn | ForEach-Object { Write-Host "  warn  $_" -ForegroundColor Yellow }
 $fail | ForEach-Object { Write-Host "  FAIL  $_" -ForegroundColor Red }
-if ($fail.Count) { Write-Host "Preflight failed ($($fail.Count))" -ForegroundColor Red; exit 1 } else { Write-Host 'Preflight passed' -ForegroundColor Green }
+if ($fail.Count) { Write-Host "Preflight failed ($($fail.Count))" -ForegroundColor Red; exit 1 } else { Write-Host 'Preflight passed' -ForegroundColor Green; exit 0 } # exit 0: a git check above can leave a non-zero exit code behind

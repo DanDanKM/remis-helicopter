@@ -2,31 +2,32 @@
   "groups": [
     {
       "title": "Narrator: which one sounds right?",
-      "note": "Same lines in each option. Pick by ear with the kids. Lines should include the game's trickiest local words.",
+      "note": "Same lines in each option, with this game's place names. C is the Croc Crossing narrator.",
       "lines": [
-        { "id": "hello", "text": "G'day! Welcome to the game. Let's play!" },
-        { "id": "tricky", "text": "Welcome to Darwin Harbour, on Larrakia Country!" },
-        { "id": "praise", "text": "You caught a barramundi! What a beauty!" }
+        { "id": "hello", "text": "G'day Remi! Ready to fly? Here's your helicopter!" },
+        { "id": "places", "text": "Next stop: Mindil Beach, then Litchfield, Kakadu and the Tiwi Islands!" },
+        { "id": "ack", "text": "We fly on Larrakia Country. Look, a barramundi! Great flying, Felix!" }
       ],
       "options": [
-        { "id": "a_matilda_v2", "label": "A. Matilda (multilingual v2)", "vid": "NihRgaLj2HWAjvZ5XNxl", "model": "eleven_multilingual_v2", "respell": false },
-        { "id": "b_matilda_v2_say", "label": "B. Matilda v2 + sounded-out words", "vid": "NihRgaLj2HWAjvZ5XNxl", "model": "eleven_multilingual_v2", "respell": true },
-        { "id": "c_matilda_v3_say", "label": "C. Matilda on v3 + sounded-out words (Croc Crossing pick)", "vid": "NihRgaLj2HWAjvZ5XNxl", "model": "eleven_v3", "respell": true },
-        { "id": "d_jess", "label": "D. Jess (relaxed Aussie) + words", "vid": "ys3XeJJA4ArWMhRpcX1D", "model": "eleven_multilingual_v2", "respell": true },
-        { "id": "e_emma", "label": "E. Emma (warm Aussie) + words", "vid": "56bWURjYFHyYyVf490Dp", "model": "eleven_multilingual_v2", "respell": true }
+        { "id": "c_matilda_v3_say", "label": "C. Matilda on v3 + sounded-out words (Croc Crossing narrator)", "vid": "NihRgaLj2HWAjvZ5XNxl", "model": "eleven_v3", "respell": true },
+        { "id": "d_jess", "label": "D. Jess (relaxed Aussie)", "vid": "ys3XeJJA4ArWMhRpcX1D", "model": "eleven_multilingual_v2", "respell": true },
+        { "id": "f_amelia", "label": "F. Amelia (bright Aussie)", "vid": "nBoLwpO4PAjQaQwVKPI1", "model": "eleven_multilingual_v2", "respell": true }
       ]
     },
     {
-      "title": "Character voice",
-      "note": "A second voice for the game's main character.",
+      "title": "Whirly the helicopter: which voice?",
+      "note": "The helicopter's own voice: cheerful, cheeky, a bit excited. All Australian.",
       "lines": [
-        { "id": "hi", "text": "G'day! I'm your buddy. Let's go!" },
-        { "id": "oi", "text": "Oi! Watch where you're going, mate!" }
+        { "id": "hi", "text": "Hi! I'm Whirly, your helicopter. Buckle up, let's fly!" },
+        { "id": "bumpy", "text": "Whoa! Bumpy landing! Let's try again, nice and gently." },
+        { "id": "help", "text": "Don't worry, Whirly will help! Here we go!" }
       ],
       "options": [
-        { "id": "k_laz", "label": "Laz (Aussie bloke)", "vid": "V9nqzC5CH3k65H4HrO1D", "model": "eleven_multilingual_v2", "respell": false },
-        { "id": "k_samuel", "label": "Samuel (calm Aussie)", "vid": "FrejFnPpRNrX6s6raOSX", "model": "eleven_multilingual_v2", "respell": false },
-        { "id": "k_josh", "label": "Josh (young Aussie)", "vid": "pg7Nd5b8Y3tnfSndq5lh", "model": "eleven_multilingual_v2", "respell": false }
+        { "id": "w_charlie", "label": "1. Charlie (Aussie bloke, friendly)", "vid": "IKne3meq5aSn9XLyUdCD", "model": "eleven_multilingual_v2", "respell": true },
+        { "id": "w_josh", "label": "2. Josh (young Aussie)", "vid": "pg7Nd5b8Y3tnfSndq5lh", "model": "eleven_multilingual_v2", "respell": true },
+        { "id": "w_samuel", "label": "3. Samuel (calm Aussie)", "vid": "FrejFnPpRNrX6s6raOSX", "model": "eleven_multilingual_v2", "respell": true },
+        { "id": "w_amelia", "label": "4. Amelia (bright Aussie woman)", "vid": "nBoLwpO4PAjQaQwVKPI1", "model": "eleven_multilingual_v2", "respell": true },
+        { "id": "w_jess", "label": "5. Jess (relaxed Aussie woman)", "vid": "ys3XeJJA4ArWMhRpcX1D", "model": "eleven_multilingual_v2", "respell": true }
       ]
     }
   ]

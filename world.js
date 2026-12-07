@@ -107,4 +107,39 @@ G.drawScene = (id, t = 0, o = {}) => {
 };
 /* the H landing pad */
 G.drawPad = (x, y, w = 170) => { g.globalAlpha = .9; g.beginPath(); g.ellipse(x, y, w / 2, w / 7, 0, 0, Math.PI * 2); g.fillStyle = '#ffe14d'; g.fill(); g.globalAlpha = 1; g.save(); g.translate(x, y); g.scale(1, .3); txt('H', 0, 4, 110, '#123b5c'); g.restore(); };
+
+/* ---------- the friends: Charlie the buffalo, Joshie the turtle, Samuel the frog, Amelia the baby doll ---------- */
+/* Each stop has a host (level.host) who says hello at the start, helps when a child is stuck, and cheers at the end.
+   Their lines are keyed <id>_hi / _help / _yay so voices.json gives each friend their own voice. */
+G.friend = id => (C.friends || []).find(f => f.id === id);
+G.host = () => G.friend(G.curLevel().host) || (C.friends || [])[0];
+G.hostKey = what => { const h = G.host(); return h ? h.id + '_' + what : null; };
+function doll(x, y, s) { // Amelia: a baby doll in a pink bonnet and dress
+  g.save(); g.translate(x, y); g.scale(s, s);
+  g.fillStyle = '#ff8fc8'; g.beginPath(); g.moveTo(-22, 40); g.lineTo(-14, 2); g.lineTo(14, 2); g.lineTo(22, 40); g.closePath(); g.fill();
+  rr(-24, 36, 48, 8, 4, '#ff6fae');
+  circle(-20, 12, 6, '#ffd9b3'); circle(20, 12, 6, '#ffd9b3');
+  circle(0, -16, 20, '#ff8fc8'); circle(0, -12, 16, '#ffe2cc');
+  circle(-6, -14, 3, '#222'); circle(6, -14, 3, '#222'); circle(-10, -7, 3.5, '#ffb3c8'); circle(10, -7, 3.5, '#ffb3c8');
+  g.beginPath(); g.arc(0, -6, 4, .2, Math.PI - .2); g.strokeStyle = '#c0392b'; g.lineWidth = 2; g.stroke();
+  circle(0, -36, 6, '#ff6fae');
+  g.restore();
+}
+G.drawFriend = (id, x, y, size, t = 0) => {
+  const f = G.friend(id); if (!f) return;
+  const bob = Math.sin(t * 3 + x) * size * .05;
+  g.globalAlpha = .2; g.beginPath(); g.ellipse(x, y + size * .45, size * .4, size * .1, 0, 0, Math.PI * 2); g.fillStyle = '#000'; g.fill(); g.globalAlpha = 1;
+  if (id === 'doll') doll(x, y + bob - size * .05, size / 90);
+  else txt(f.emoji, x, y + bob, size, '#000');
+};
+/* the stop's host in the bottom-left corner of every mini game; on the night flight home all four friends wave goodbye */
+G.drawHost = (t = 0) => {
+  const lv = G.curLevel();
+  if (lv.id === 'night') { (C.friends || []).forEach((f, i) => G.drawFriend(f.id, 54 + i * 70, G.GROUND - 26, 58, t)); return; }
+  if (lv.host) G.drawFriend(lv.host, 58, G.GROUND - 34, 76, t);
+};
+const startLevel0 = G.startLevel; // say the host's hello after the stop's intro
+G.startLevel = idx => { startLevel0(idx); const h = G.friend(C.levels[idx].host); if (h) G.say(h.id + '_hi'); };
+const sayNow0 = G.sayNow; // ... and their cheer after "You did it!"
+G.sayNow = (...keys) => { if (keys[0] === 'level_done' && G.run) keys.splice(1, 0, G.hostKey('yay')); return sayNow0(...keys); };
 })();

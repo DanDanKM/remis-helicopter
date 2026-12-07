@@ -63,7 +63,7 @@ G.modes.drop = {
     G.drawHeli(S.x, HY + Math.sin(S.t * 2.5) * 4, .85, { t: S.t, tilt: S.st === 'move' ? clamp((S.target.x - S.x) / 900, -.15, .15) : 0 });
     if (S.st === 'idle' && !S.box) txt('📦', S.x, HY + 72, 34, '#000');
     if (S.idle > (S.easy ? 6 : 12) && S.st === 'idle') { const w = S.houses.find(h => h.v === S.want); if (w) { g.globalAlpha = .5 + .5 * Math.sin(S.t * 8); txt('✨', w.x, G.GROUND - 200, 36, '#000'); g.globalAlpha = 1; } }
-    G.hudBar('📦 ' + (S.easy ? S.want : 'house ' + S.want), S.got + ' / ' + S.need);
+    G.drawHost(S.t); G.hudBar('📦 ' + (S.easy ? S.want : 'house ' + S.want), S.got + ' / ' + S.need);
     if (S.easy) circle(W / 2 + 110, G.T / 2, 14, C.colours.find(c => c[0] === S.want)[1]);
   },
   tap(p) {

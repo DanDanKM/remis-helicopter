@@ -45,7 +45,7 @@ G.modes.spot = {
     g.globalAlpha = .18; g.fillStyle = '#000'; g.beginPath(); g.ellipse(W / 2, H - 70, 60, 24, 0, 0, Math.PI * 2); g.fill();
     g.beginPath(); g.ellipse(W / 2, H - 70, 150 * Math.abs(Math.cos(S.t * 18)) + 20, 8, S.t * 9, 0, Math.PI * 2); g.fill(); g.globalAlpha = 1;
     if (S.idle > (S.easy ? 6 : 12) && !S.next && !S.end) { const w = S.animals.find(a => a.id === S.want); if (w) { g.globalAlpha = .5 + .5 * Math.sin(S.t * 8); txt('✨', w.x + 44, w.y - 40, 34, '#000'); g.globalAlpha = 1; } }
-    G.hudBar('🔍 ' + (S.want ? G.animal(S.want)[2] + ' ' + G.animal(S.want)[1] : ''), S.got + ' / ' + S.need);
+    G.drawHost(S.t); G.hudBar('🔍 ' + (S.want ? G.animal(S.want)[2] + ' ' + G.animal(S.want)[1] : ''), S.got + ' / ' + S.need);
   },
   tap(p) {
     if (S.end || S.next || p.y < T + 10) return;

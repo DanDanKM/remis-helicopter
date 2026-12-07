@@ -57,7 +57,7 @@ G.modes.lift = {
       g.globalAlpha = 1;
     }
     G.drawHeli(S.x, S.y, .9, { t: S.t, tilt: clamp((S.tx - S.x) / 600, -.2, .2) });
-    G.hudBar((S.night ? '⭐ ' : S.easy ? '🎈 ' : '⭕ ') + S.got, S.got + ' / ' + S.need);
+    G.drawHost(S.t); G.hudBar((S.night ? '⭐ ' : S.easy ? '🎈 ' : '⭕ ') + S.got, S.got + ' / ' + S.need);
   },
   tap(p) { S.tx = p.x; },
   pmove(p) { S.tx = p.x; },

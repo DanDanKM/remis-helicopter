@@ -2,7 +2,7 @@
 # Voices, models and sounded-out words come from tools\voices.json. Key: $env:ELEVENLABS_API_KEY or the User variable saved with setx.
 # Only new or changed lines are made (voice\manifest.json remembers voice + model + text); clips no longer used are deleted.
 # Local-only lines (local-lines.js, keys local_*) are voiced but kept out of index.json, so they are never published.
-param([int]$Parallel = 4, [switch]$Force, [switch]$DryRun)
+param([int]$Parallel = 4, [switch]$Force, [switch]$DryRun, [string[]]$Redo = @()) # -Redo lv_home,buf_help remakes just those (a bad take from the clip scan)
 $ErrorActionPreference = 'Stop'
 $root = Split-Path $PSScriptRoot -Parent
 $key = $env:ELEVENLABS_API_KEY
@@ -31,7 +31,7 @@ foreach ($k in $keys) {
   $spoken = $text; if ($v.respell -ne $false -and -not $v.language_code) { foreach ($w in $Say.Keys) { $spoken = $spoken -replace $w, $Say[$w] } }
   $sig = if ($spoken -ne $text) { "$vid|$mdl|v2|$text|say:$spoken" } else { "$vid|$mdl|v2|$text" }
   $file = Join-Path $dir "$k.mp3"
-  if (-not $Force -and (Test-Path $file) -and $man[$k] -eq $sig) { $kept++; continue }
+  if (-not $Force -and $Redo -notcontains $k -and (Test-Path $file) -and $man[$k] -eq $sig) { $kept++; continue }
   if ($mdl -eq 'eleven_v3') { $vs = @{ stability = 0.5; similarity_boost = 0.8 } } # v3 only takes stability 0 / 0.5 / 1 (Creative / Natural / Robust)
   else { $stab = if ($k -like 'w_*' -or $k -like 'l_*' -or $k -like 'n_*' -or $v.language_code) { 0.7 } else { 0.55 }; $vs = @{ stability = $stab; similarity_boost = 0.8; style = 0.2; speed = 0.9; use_speaker_boost = $true } }
   $b = @{ text = $spoken; model_id = $mdl; voice_settings = $vs }

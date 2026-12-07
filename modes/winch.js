@@ -74,7 +74,7 @@ G.modes.winch = {
     G.drawHeli(S.x, HY + Math.sin(S.t * 2.5) * 4, .85, { t: S.t, tilt: S.st === 'move' ? clamp((S.target.x - S.x) / 900, -.15, .15) : 0 });
     if (S.idle > (S.easy ? 6 : 12) && S.st === 'idle') { const w = S.items.find(i => i.v === S.want); if (w) { g.globalAlpha = .5 + .5 * Math.sin(S.t * 8); txt('✨', w.x + 40, w.y - 110, 34, '#000'); g.globalAlpha = 1; } }
     const label = S.kind === 'hat' ? '🧢 ' + S.want : S.kind === 'shape' ? '🔷 ' + S.want : '🔤 ' + S.want;
-    G.hudBar(label, S.got + ' / ' + S.need);
+    G.drawHost(S.t); G.hudBar(label, S.got + ' / ' + S.need);
     if (S.kind === 'hat') circle(W / 2 + 110, G.T / 2, 14, C.colours.find(c => c[0] === S.want)[1]); // the colour itself, for non-readers
   },
   tap(p) {

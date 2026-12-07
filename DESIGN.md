@@ -12,8 +12,17 @@ Remi flies her helicopter around the Top End, from home to further away, with Fe
 
 ## Hero + buddy
 The child is the pilot (their colour on the helicopter's window; Remi has pigtails, everyone wears a pilot headset).
-The buddy is the helicopter itself, **Whirly** (placeholder name), with a face on the nose. It helps when a child gets stuck ("Whirly will help!").
-Open: the family pet or toy to add as a character, and the real toy helicopter's name and colour (`game.heli`, `game.buddy`).
+The helicopter is **Whirly** (placeholder name, no voice of its own), with a face on the nose. Open: the real toy helicopter's name and colour (`game.heli`, `game.buddy`).
+
+## Friends (picked 08/12)
+Each stop has a host who says hello, helps when a child is stuck, and cheers at the end (`<id>_hi/_help/_yay` lines, own voice each):
+| Friend | Voice | Hosts |
+|---|---|---|
+| Charlie the buffalo 🐃 | Charlie (Aussie bloke) | Litchfield, Kakadu |
+| Joshie the turtle 🐢 | Josh (young Aussie) | Darwin Harbour, Tiwi Islands |
+| Samuel the frog 🐸 | Samuel (calm Aussie) | Mindil Beach |
+| Amelia the baby doll (drawn) | Amelia (bright Aussie) | Home, Night flight home |
+On the night flight home all four wave from the ground. Narrator: Matilda (eleven_v3).
 
 ## Mini games (each with a normal and an easy level)
 | Mode | Verb | Normal (Felix, friends 5-9) | Easy (Remi, friends aged 4) |

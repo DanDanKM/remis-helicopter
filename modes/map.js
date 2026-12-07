@@ -25,6 +25,7 @@ G.modes.map = {
       const p = spot(i), ok = i <= open;
       circle(p.x, p.y, 44, ok ? '#fff8ec' : '#ffffff88'); txt(ok ? l.emoji : '🔒', p.x, p.y, 42, '#000');
       const st = G.prog && G.prog.stars[l.id]; if (st) txt('⭐'.repeat(st), p.x, p.y + 58, 20, '#000');
+      if (ok && l.host) G.drawFriend(l.host, p.x + 50, p.y + 22, 34, S.t); // who lives there
     });
     if (G.prog && !G.overlayOpen()) { const p = spot(open); G.drawHeli(p.x + 10, p.y - 92 + Math.sin(S.t * 3) * 6, .5, { t: S.t, tilt: Math.sin(S.t * 1.5) * .05 }); }
     G.hudBar(G.player === 'Guest' ? '🙂 Friend' : G.coop ? '👫 ' + G.KIDS.join(' + ') : G.player);

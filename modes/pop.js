@@ -49,7 +49,7 @@ G.modes.pop = {
       if (!S.easy) txt(b.v, b.x, b.y + 2, b.r * 1.1, '#fff');
       g.globalAlpha = 1;
     }
-    G.hudBar(S.want ? '🎈 ' + S.want : '🎈', S.got + ' / ' + S.need);
+    G.drawHost(S.t); G.hudBar(S.want ? '🎈 ' + S.want : '🎈', S.got + ' / ' + S.need);
     if (S.want && S.easy) circle(W / 2 + 110, T / 2, 14, C.colours.find(c => c[0] === S.want)[1]); // the colour itself, for kids who can't read yet
   },
   tap(p) {
