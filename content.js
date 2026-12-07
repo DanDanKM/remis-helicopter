@@ -40,8 +40,8 @@ window.CONTENT = {
     "frog_hi": "Ribbit! I'm Samuel the frog. Hop in, let's go!",
     "frog_help": "Ribbit! Samuel will help!",
     "frog_yay": "Ribbit ribbit, hooray!",
-    "doll_hi": "Hello! I'm Amelia, the baby doll. Can I come for a fly?",
-    "doll_help": "Amelia will help you!",
+    "doll_hi": "Hello! I'm Tutu, the baby doll. Can I come for a fly?",
+    "doll_help": "Tutu will help you!",
     "doll_yay": "Yay! We did it!",
     "lift_intro": "Lift off! Fly through the rings and count them.",
     "lift_intro_easy": "Lift off! Fly up to the balloons.",
@@ -62,7 +62,7 @@ window.CONTENT = {
     { "id": "buf", "name": "Charlie", "what": "buffalo", "emoji": "🐃", "voice": "Charlie (Aussie bloke)" },
     { "id": "tur", "name": "Joshie", "what": "turtle", "emoji": "🐢", "voice": "Josh (young Aussie)" },
     { "id": "frog", "name": "Samuel", "what": "frog", "emoji": "🐸", "voice": "Samuel (calm Aussie)" },
-    { "id": "doll", "name": "Amelia", "what": "baby doll", "emoji": "", "voice": "Amelia (bright Aussie)" }
+    { "id": "doll", "name": "Tutu", "what": "baby doll", "emoji": "", "voice": "Amelia (bright Aussie)" }
   ],
   "shapes": ["circle", "square", "triangle", "star", "heart"],
   "letters": "ABCDEFGHIJKLMNOPRSTUW",

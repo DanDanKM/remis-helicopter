@@ -4,7 +4,7 @@
     { "match": "buf_*", "id": "IKne3meq5aSn9XLyUdCD", "label": "Charlie the buffalo: Charlie (Aussie bloke)", "model": "eleven_multilingual_v2" },
     { "match": "tur_*", "id": "pg7Nd5b8Y3tnfSndq5lh", "label": "Joshie the turtle: Josh (young Aussie)", "model": "eleven_multilingual_v2" },
     { "match": "frog_*", "id": "FrejFnPpRNrX6s6raOSX", "label": "Samuel the frog: Samuel (calm Aussie)", "model": "eleven_multilingual_v2" },
-    { "match": "doll_*", "id": "nBoLwpO4PAjQaQwVKPI1", "label": "Amelia the baby doll: Amelia (bright Aussie)", "model": "eleven_multilingual_v2" }
+    { "match": "doll_*", "id": "nBoLwpO4PAjQaQwVKPI1", "label": "Tutu the baby doll: Amelia voice (bright Aussie)", "model": "eleven_multilingual_v2" }
   ],
   "say": { "Larrakia": "Larrah-kee-ah", "barramundi": "barra-mundy", "Tiwi": "Tee-wee" }
 }

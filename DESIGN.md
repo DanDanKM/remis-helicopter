@@ -21,7 +21,7 @@ Each stop has a host who says hello, helps when a child is stuck, and cheers at 
 | Charlie the buffalo 🐃 | Charlie (Aussie bloke) | Litchfield, Kakadu |
 | Joshie the turtle 🐢 | Josh (young Aussie) | Darwin Harbour, Tiwi Islands |
 | Samuel the frog 🐸 | Samuel (calm Aussie) | Mindil Beach |
-| Amelia the baby doll (drawn) | Amelia (bright Aussie) | Home, Night flight home |
+| Tutu the baby doll (drawn) | Amelia (bright Aussie) | Home, Night flight home |
 On the night flight home all four wave from the ground. Narrator: Matilda (eleven_v3).
 
 ## Mini games (each with a normal and an easy level)

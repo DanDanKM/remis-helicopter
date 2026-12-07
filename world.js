@@ -108,13 +108,13 @@ G.drawScene = (id, t = 0, o = {}) => {
 /* the H landing pad */
 G.drawPad = (x, y, w = 170) => { g.globalAlpha = .9; g.beginPath(); g.ellipse(x, y, w / 2, w / 7, 0, 0, Math.PI * 2); g.fillStyle = '#ffe14d'; g.fill(); g.globalAlpha = 1; g.save(); g.translate(x, y); g.scale(1, .3); txt('H', 0, 4, 110, '#123b5c'); g.restore(); };
 
-/* ---------- the friends: Charlie the buffalo, Joshie the turtle, Samuel the frog, Amelia the baby doll ---------- */
+/* ---------- the friends: Charlie the buffalo, Joshie the turtle, Samuel the frog, Tutu the baby doll ---------- */
 /* Each stop has a host (level.host) who says hello at the start, helps when a child is stuck, and cheers at the end.
    Their lines are keyed <id>_hi / _help / _yay so voices.json gives each friend their own voice. */
 G.friend = id => (C.friends || []).find(f => f.id === id);
 G.host = () => G.friend(G.curLevel().host) || (C.friends || [])[0];
 G.hostKey = what => { const h = G.host(); return h ? h.id + '_' + what : null; };
-function doll(x, y, s) { // Amelia: a baby doll in a pink bonnet and dress
+function doll(x, y, s) { // Tutu: a baby doll in a pink bonnet and dress
   g.save(); g.translate(x, y); g.scale(s, s);
   g.fillStyle = '#ff8fc8'; g.beginPath(); g.moveTo(-22, 40); g.lineTo(-14, 2); g.lineTo(14, 2); g.lineTo(22, 40); g.closePath(); g.fill();
   rr(-24, 36, 48, 8, 4, '#ff6fae');
