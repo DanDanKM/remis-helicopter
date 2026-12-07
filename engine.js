@@ -575,6 +575,7 @@ G.offlineStatus = async () => {
   const tidy = keys.length > 20; // never tidy up from an empty or broken list (offline, or a wifi login page)
   const local = window.LOCAL_LINES ? new Set(Object.keys(LOCAL_LINES).map(k => 'voice/' + k + '.mp3')) : new Set();
   for (const r of cached) { const u = relUrl(r.url); if (want.has(u)) got.add(u); else if (tidy && /^voice\//.test(u) && !local.has(u.split('?')[0])) c.delete(r); } // old versions of re-voiced lines
+  for (const u of need) if (!got.has(u) && u.startsWith('music/') && await caches.match(u)) got.add(u); // map + game music are pre-cached in the shell cache by sw.js
   return { got: got.size, all: need.length, missing: need.filter(u => !got.has(u)) };
 };
 /* three at a time, pausing while the narrator talks so the game never stutters. G.offline drives the menu line. */
