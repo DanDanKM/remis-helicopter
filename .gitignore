@@ -1,0 +1,5 @@
+voice-samples/
+local-lines.js
+# clips for local-only lines (see tools/voices.json localOnly)
+voice/local_*.mp3
+*.tmp

@@ -1,0 +1,7 @@
+{
+  "narrator": { "id": "NihRgaLj2HWAjvZ5XNxl", "label": "Matilda (Australian storyteller)", "model": "eleven_v3" },
+  "voices": [
+    { "match": "croc_*", "id": "V9nqzC5CH3k65H4HrO1D", "label": "Laz (Aussie bloke) for a character", "model": "eleven_multilingual_v2" }
+  ],
+  "say": { "Larrakia": "Larrah-kee-ah", "barramundi": "barra-mundy" }
+}

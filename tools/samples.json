@@ -1,0 +1,33 @@
+{
+  "groups": [
+    {
+      "title": "Narrator: which one sounds right?",
+      "note": "Same lines in each option. Pick by ear with the kids. Lines should include the game's trickiest local words.",
+      "lines": [
+        { "id": "hello", "text": "G'day! Welcome to the game. Let's play!" },
+        { "id": "tricky", "text": "Welcome to Darwin Harbour, on Larrakia Country!" },
+        { "id": "praise", "text": "You caught a barramundi! What a beauty!" }
+      ],
+      "options": [
+        { "id": "a_matilda_v2", "label": "A. Matilda (multilingual v2)", "vid": "NihRgaLj2HWAjvZ5XNxl", "model": "eleven_multilingual_v2", "respell": false },
+        { "id": "b_matilda_v2_say", "label": "B. Matilda v2 + sounded-out words", "vid": "NihRgaLj2HWAjvZ5XNxl", "model": "eleven_multilingual_v2", "respell": true },
+        { "id": "c_matilda_v3_say", "label": "C. Matilda on v3 + sounded-out words (Croc Crossing pick)", "vid": "NihRgaLj2HWAjvZ5XNxl", "model": "eleven_v3", "respell": true },
+        { "id": "d_jess", "label": "D. Jess (relaxed Aussie) + words", "vid": "ys3XeJJA4ArWMhRpcX1D", "model": "eleven_multilingual_v2", "respell": true },
+        { "id": "e_emma", "label": "E. Emma (warm Aussie) + words", "vid": "56bWURjYFHyYyVf490Dp", "model": "eleven_multilingual_v2", "respell": true }
+      ]
+    },
+    {
+      "title": "Character voice",
+      "note": "A second voice for the game's main character.",
+      "lines": [
+        { "id": "hi", "text": "G'day! I'm your buddy. Let's go!" },
+        { "id": "oi", "text": "Oi! Watch where you're going, mate!" }
+      ],
+      "options": [
+        { "id": "k_laz", "label": "Laz (Aussie bloke)", "vid": "V9nqzC5CH3k65H4HrO1D", "model": "eleven_multilingual_v2", "respell": false },
+        { "id": "k_samuel", "label": "Samuel (calm Aussie)", "vid": "FrejFnPpRNrX6s6raOSX", "model": "eleven_multilingual_v2", "respell": false },
+        { "id": "k_josh", "label": "Josh (young Aussie)", "vid": "pg7Nd5b8Y3tnfSndq5lh", "model": "eleven_multilingual_v2", "respell": false }
+      ]
+    }
+  ]
+}

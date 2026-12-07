@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Remi's Helicopter · play with friends</title>
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<style>
+  body { margin:0; font-family:system-ui,sans-serif; background:#1f6fa8; color:#1d2a24; display:flex; justify-content:center; padding:20px; }
+  .card { background:#fff8ec; border-radius:22px; padding:24px 28px; max-width:560px; text-align:center; box-shadow:0 10px 0 #0004; }
+  h1 { margin:0; color:#3fa34d; font-size:40px; } p { font-size:19px; line-height:1.35; }
+  #qr svg { width:300px; height:auto; } .link { font-size:16px; color:#2f7fd8; word-break:break-all; }
+  ol { text-align:left; font-size:18px; line-height:1.45; padding-left:24px; } li { margin:6px 0; }
+  button { font:inherit; font-size:18px; font-weight:700; border:0; border-radius:14px; padding:8px 18px; margin:6px; color:#fff; background:#ff7a1a; cursor:pointer; }
+  @media print { body { background:#fff; } .card { box-shadow:none; } button { display:none; } }
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>Remi's Helicopter</h1>
+  <p>Fly around the Top End with Remi! Free, for kids aged 4 to 9.</p>
+  <div id="qr"></div>
+  <p><a class="link" id="link"></a></p>
+  <ol>
+    <li>📷 <b>iPad or iPhone:</b> point the camera at the code and tap the link. In Safari tap Share ⬆️, then <b>Add to Home Screen</b>. It then opens like an app and works offline.</li>
+    <li>💻 <b>PC or laptop:</b> open the link in Chrome or Edge. Play in the browser, or click the install icon in the address bar.</li>
+    <li>🙂 Tap <b>Friend</b> and pick your age. No sign-up, no ads, nothing to buy.</li>
+  </ol>
+  <button onclick="print()">🖨️ Print</button>
+</div>
+<script src="qr.js"></script>
+<script>
+const url = 'https://dandankm.github.io/remis-helicopter/?friend=1';
+document.getElementById('qr').innerHTML = QR.svg(url);
+const a = document.getElementById('link'); a.href = url; a.textContent = url.replace('https://', '');
+</script>
+</body>
+</html>

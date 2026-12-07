@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Remi's Helicopter">
+<meta name="theme-color" content="#1f6fa8">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<title>Remi's Helicopter</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#1f6fa8; --panel:#fff8ec; --ink:#1d2a24; --orange:#ff7a1a; --blue:#2f7fd8; --green:#3fa34d; }
+  * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  html,body { margin:0; height:100%; background:var(--bg); color:var(--ink); font-family:'Baloo 2',system-ui,sans-serif; overflow:hidden; touch-action:none; user-select:none; -webkit-user-select:none; -webkit-touch-callout:none; }
+  #wrap { height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px; padding:8px; }
+  #stage { position:relative; }
+  canvas { display:block; border-radius:14px; box-shadow:0 8px 30px rgba(0,0,0,.4); background:#000; }
+  body.easy canvas, body.easy button { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Ctext x='4' y='46' font-size='44'%3E%F0%9F%91%86%3C/text%3E%3C/svg%3E") 22 4, pointer; } /* a big finger pointer for the littlest (space bar taps where it points) */
+  #pad { display:flex; gap:18px; align-items:center; }
+  #pad[data-kind=none] { display:none; }
+  #pad[data-kind=arrows] .act, #pad[data-kind=act] .arrows { display:none; }
+  .arrows { display:grid; grid-template-columns:repeat(3,76px); grid-template-rows:repeat(2,60px); gap:6px; }
+  #pad button { font:inherit; font-size:30px; border:0; border-radius:16px; background:#ffffffdd; color:var(--ink); box-shadow:0 4px 0 #0005; }
+  #pad button:active { transform:translateY(3px); box-shadow:0 1px 0 #0005; background:#ffe2c9; }
+  .arrows .up { grid-column:2; grid-row:1; } .arrows .left { grid-column:1; grid-row:2; } .arrows .down { grid-column:2; grid-row:2; } .arrows .right { grid-column:3; grid-row:2; }
+  #pad .act { width:140px; height:126px; font-size:56px; border-radius:30px; background:#ffb36b; }
+  #topbtns { display:flex; gap:8px; }
+  #topbtns.hidden { display:flex !important; visibility:hidden; }
+  #topbtns button { font:inherit; font-size:26px; padding:2px 16px; border:0; border-radius:12px; background:#ffffffcc; }
+  .overlay { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; background:#0008; border-radius:14px; }
+  .hidden { display:none !important; }
+  .card { background:var(--panel); border-radius:22px; padding:22px 26px; width:min(90%,540px); max-height:92%; overflow:auto; text-align:center; box-shadow:0 10px 0 #0004; }
+  .card h1 { margin:0; font-size:44px; line-height:1; color:var(--green); }
+  .card h2 { margin:0 0 6px; font-size:32px; line-height:1.1; }
+  .card p { font-size:21px; margin:8px 0; line-height:1.25; }
+  .card .big { font-size:70px; line-height:1.15; margin:4px 0; white-space:pre-line; cursor:pointer; }
+  .btn { font:inherit; font-size:28px; font-weight:800; border:0; border-radius:18px; padding:10px 26px; margin:8px 6px 0; color:#fff; background:var(--orange); box-shadow:0 6px 0 #a5490a; cursor:pointer; }
+  .btn:active { transform:translateY(4px); box-shadow:0 2px 0 #a5490a; }
+  .btn.blue { background:var(--blue); box-shadow:0 6px 0 #1b4f8c; }
+  .btn.small { font-size:18px; padding:6px 14px; }
+  .players { display:flex; flex-wrap:wrap; gap:14px; justify-content:center; margin-top:14px; }
+  .pbtn { font:inherit; border:0; border-radius:22px; padding:12px 18px; min-width:170px; color:#fff; cursor:pointer; box-shadow:0 6px 0 #0005; }
+  .pbtn b { display:block; font-size:36px; line-height:1; } .pbtn span { font-size:16px; }
+  .pbtn.team { min-width:354px; }
+  .small { font-size:15px !important; color:#56645d; }
+  .row { display:flex; align-items:center; justify-content:space-between; gap:10px; font-size:18px; margin:10px 0; text-align:left; }
+  .rep { text-align:left; font-size:16px; background:#fff; border-radius:12px; padding:8px 10px; margin:6px 0; line-height:1.3; }
+  html.friend .family { display:none !important; }
+  .ages { display:flex; flex-wrap:wrap; gap:14px; justify-content:center; margin:10px 0 4px; }
+  .age { font:inherit; font-size:48px; font-weight:800; width:104px; height:104px; border:0; border-radius:50%; color:#fff; cursor:pointer; box-shadow:0 6px 0 #0005; }
+  .age:active { transform:translateY(4px); box-shadow:0 2px 0 #0005; }
+  #qrBox svg { width:min(64vw,260px); height:auto; border-radius:10px; }
+  .steps { text-align:left; font-size:17px; line-height:1.35; margin:6px 0; }
+  input, select { font:inherit; font-size:18px; border-radius:10px; border:2px solid #ccc; padding:4px 8px; }
+</style>
+<script>
+/* friend link (?friend=1, from the QR code): only the Friend button on the menu, and Add to Home Screen keeps the friend link */
+(() => { try { const K = "remis-helicopter-friend", q = /[?&]friend\b/.test(location.search); if (q) localStorage.setItem(K, "1"); if (q || localStorage.getItem(K) === "1") { document.documentElement.classList.add("friend"); document.querySelector("link[rel=manifest]").href = "manifest-friend.webmanifest"; } } catch (e) {} })();
+</script>
+</head>
+<body>
+<div id="wrap">
+  <div id="topbtns" class="hidden"><button id="menuBtn">👤</button><button id="mapBtn">🗺️</button><button id="quietBtn">🔊</button><button id="musicBtn">🎵</button><button id="setBtn">⚙️</button></div>
+  <div id="stage">
+    <canvas id="game" width="704" height="832"></canvas>
+
+    <div id="menu" class="overlay">
+      <div class="card">
+        <h1>Remi's Helicopter</h1>
+        <p>Fly around the Top End with Remi!</p>
+        <div id="players"></div>
+        <p class="small" id="ack"></p>
+        <p class="small" id="offlineMenu"></p>
+      </div>
+    </div>
+
+    <div id="agePick" class="overlay hidden">
+      <div class="card"><h2>🙂 How old are you?</h2><div class="ages" id="ages"></div><button class="btn small blue" id="ageBack">⬅️</button></div>
+    </div>
+
+    <div id="share" class="overlay hidden">
+      <div class="card">
+        <h2>📱 Play with friends</h2>
+        <div id="qrBox"></div>
+        <p class="small" id="shareLink"></p>
+        <div class="steps">📷 <b>iPad / iPhone:</b> point the camera at the code, open it in Safari, then tap Share ⬆️ → <b>Add to Home Screen</b>.<br>
+        💻 <b>PC:</b> open the link in Chrome or Edge and play, or click the install icon in the address bar.<br>
+        🙂 Friends tap <b>Friend</b> and pick their age (4 to 9). Nothing to sign up for, and it works offline once it's on the home screen.</div>
+        <button class="btn small blue" id="shareCopy">Copy link</button><a class="btn small blue" href="share.html" target="_blank" style="text-decoration:none;display:inline-block">🖨️ Print page</a><button class="btn small" id="shareClose">Close</button>
+      </div>
+    </div>
+
+    <div id="card" class="overlay hidden">
+      <div class="card">
+        <h2 id="cardTitle"></h2>
+        <div class="big" id="cardBig"></div>
+        <p id="cardText"></p>
+        <button class="btn" id="cardBtn">Go!</button><button class="btn blue hidden" id="cardBtn2"></button>
+      </div>
+    </div>
+
+    <div id="settings" class="overlay hidden">
+      <div class="card">
+        <h2>⚙️ Grown-ups</h2>
+        <div id="lockBox"><p id="lockQ"></p><input id="lockA" type="number" inputmode="numeric" style="width:120px"> <button class="btn small" id="lockGo">OK</button></div>
+        <div id="setBox" class="hidden">
+          <div class="row">Play time limit <select id="setLimit"><option value="10">10 min</option><option value="20">20 min</option><option value="30">30 min</option><option value="45">45 min</option><option value="60">1 hour ✈️</option><option value="0">No limit</option></select></div>
+          <div class="row">Music <input type="checkbox" id="setMusic"></div>
+          <div class="row">✈️ Plane ready? <span id="offlineState" class="small"></span><button class="btn small blue" id="setOffline">Download all</button></div>
+          <div class="row">📱 Share with friends (QR code) <button class="btn small blue" id="setShare">Show</button></div>
+          <div class="row">Friend-only menu (on a friend's iPad) <input type="checkbox" id="setFriend"></div>
+          <div class="row"><span id="playedFor"></span><button class="btn small" id="setReset">Reset timer</button></div>
+          <h3 style="margin:8px 0 2px;text-align:left">Progress</h3><div id="report"></div>
+          <div class="row"><button class="btn small blue" id="setUnlock">Unlock all levels</button><button class="btn small" id="setWipe" style="background:#c0392b">Reset player</button></div>
+        </div>
+        <button class="btn small blue" id="setClose">Close</button>
+      </div>
+    </div>
+  </div>
+  <div id="pad" data-kind="none">
+    <div class="arrows">
+      <button class="up" data-k="up">⬆️</button><button class="left" data-k="left">⬅️</button><button class="down" data-k="down">⬇️</button><button class="right" data-k="right">➡️</button>
+    </div>
+    <button class="act" data-k="act">⭐</button>
+  </div>
+</div>
+<script src="content.js"></script>
+<script src="lines.js"></script>
+<script src="local-lines.js"></script><!-- gitignored, may not exist: words not cleared for publishing (e.g. a First Nations language before consent) -->
+<script src="qr.js"></script>
+<script src="engine.js"></script>
+<script src="modes/map.js"></script>
+<script src="modes/pop.js"></script>
+<script>
+document.getElementById("ack").textContent = CONTENT.game.ack || "";
+G.boot();
+// offline: register the service worker, then quietly save every voice clip and music track (car / plane).
+// It waits 4 s and only fetches in the quiet gaps between narrator lines, so it never competes with the game.
+if ('serviceWorker' in navigator && location.protocol === 'https:') {
+  navigator.serviceWorker.register('sw.js').then(() => navigator.serviceWorker.ready)
+    .then(() => new Promise(r => setTimeout(r, 4000))).then(() => G.downloadAll()).catch(() => {});
+  addEventListener("online", () => G.downloadAll()); // back on wifi: finish saving
+}
+</script>
+</body>
+</html>
